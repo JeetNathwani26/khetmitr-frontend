@@ -1,43 +1,23 @@
 import React from "react";
-import { motion } from "framer-motion";
-import bgImage from "../assets/portfolio/farmer-bg.jpg"; // your uploaded image
+import bgImage from "../assets/portfolio/farmer-bg.jpg";
 
 const HeaderSection = () => {
   return (
-    <section
-      id="about"
-      className="relative min-h-[90vh] flex items-center justify-center text-center"
-    >
-      {/* Background Image */}
-      <img
-        src={bgImage}
-        alt="Farmer working in field"
-        className="absolute inset-0 w-full h-full object-cover object-center"
-      />
+    <section id="about" className="relative py-24">
+      <img src={bgImage} alt="Team in field" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-emerald-900/80" />
 
-      {/* Overlay using theme color */}
-      <div className="absolute inset-0 bg-green-600/80"></div>
-
-      {/* Content */}
-      <div className="relative z-10 max-w-3xl mx-auto px-6 text-white">
-        <motion.h1
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 drop-shadow-lg"
+      <div className="relative mx-auto max-w-6xl px-6 lg:px-10">
+        <div
+          className="rounded-3xl border border-emerald-200/30 bg-white/10 p-8 text-white shadow-2xl backdrop-blur md:p-12"
         >
-          About Us
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.3 }}
-          className="text-md sm:text-lg md:text-xl leading-relaxed drop-shadow-md"
-        >
-          KhetMitra is a digital platform that bridges the gap between landowners and skilled farmers or managers. Many landowners have land that remains uncultivated due to various reasons, while capable cultivators seek opportunities to farm. KhetMitra connects them to ensure that every piece of land is used productively, promoting transparency, efficiency, and growth in agriculture.
-
-        </motion.p>
+          <p className="text-sm font-semibold uppercase tracking-widest text-emerald-200">About KhetMitra</p>
+          <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Transforming agriculture with collaboration</h2>
+          <p className="mt-5 text-base leading-relaxed text-emerald-50 sm:text-lg">
+            We bridge the gap between landowners with uncultivated land and farmers looking for opportunity.
+            KhetMitra supports planning, onboarding, communication, and trust so every acre can become productive and profitable.
+          </p>
+        </div>
       </div>
     </section>
   );
