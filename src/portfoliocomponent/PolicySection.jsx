@@ -1,72 +1,41 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { FaShieldAlt, FaLeaf, FaHandshake } from 'react-icons/fa';
+import React from "react";
+import { FaHandshake, FaLeaf, FaShieldAlt } from "react-icons/fa";
 
 const policies = [
   {
     icon: FaShieldAlt,
-    title: "Data Security",
-    description:
-      "Your data is protected with state-of-the-art encryption and security protocols.",
+    title: "Secure by design",
+    description: "Data protection and role-based access for every account.",
   },
   {
     icon: FaLeaf,
-    title: "Sustainable Farming",
-    description:
-      "We promote eco-friendly and sustainable practices for a healthier planet.",
+    title: "Sustainable decisions",
+    description: "Encouraging responsible cultivation methods and long-term soil health.",
   },
   {
     icon: FaHandshake,
-    title: "Fair Pricing",
-    description:
-      "Our policies ensure transparent and fair pricing for all farmers and partners.",
+    title: "Fair collaboration",
+    description: "Transparent agreements between landowners, managers, and growers.",
   },
 ];
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 50 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-};
-
 const PolicySection = () => {
   return (
-    <section id="policy" className="py-16 bg-white">
-      <div className="container mx-auto px-6 text-center">
-        <motion.h2
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-3xl sm:text-4xl font-bold mb-10 text-black"
-        >
-          Our Core Policies
-        </motion.h2>
+    <section id="policy" className="bg-slate-950 py-20 text-white">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <h2 className="text-center text-3xl font-bold sm:text-4xl">Core principles that guide KhetMitra</h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {policies.map((policy, index) => {
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {policies.map((policy) => {
             const Icon = policy.icon;
-
             return (
-              <motion.div
-                key={index}
-                variants={cardVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.2 }}
-                className="p-8 rounded-2xl shadow-md hover:shadow-xl hover:scale-105 transition-transform duration-300 bg-white cursor-pointer"
-              >
-                <motion.div
-                  whileHover={{ scale: 1.3 }}
-                  className="w-14 h-14 flex items-center justify-center rounded-full mb-4 mx-auto bg-black text-white cursor-pointer"
-                  aria-label={policy.title}
-                >
-                  <Icon className="text-3xl" />
-                </motion.div>
-
-                <h3 className="text-xl font-semibold mb-2 text-black">{policy.title}</h3>
-                <p className="text-gray-700 text-sm">{policy.description}</p>
-              </motion.div>
+              <article key={policy.title} className="rounded-2xl border border-white/10 bg-white/5 p-6">
+                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300">
+                  <Icon className="text-xl" />
+                </div>
+                <h3 className="text-xl font-semibold">{policy.title}</h3>
+                <p className="mt-2 text-slate-300">{policy.description}</p>
+              </article>
             );
           })}
         </div>

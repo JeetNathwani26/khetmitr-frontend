@@ -6,18 +6,19 @@ import TestimonialsSection from "../../portfoliocomponent/TestimonialsSection";
 import GallerySection from "../../portfoliocomponent/GallerySection";
 import PolicySection from "../../portfoliocomponent/PolicySection";
 import WorkSection from "../../portfoliocomponent/WorkSection";
+import Footer from "../../portfoliocomponent/Footer";
 
 function Portfolio() {
   return (
-    <div className="overflow-y-auto scrollbar-hide">
-      <Navbar/>
+    <div className="scroll-smooth overflow-y-auto scrollbar-hide bg-white">
+      <Navbar />
       <HeroSection />
       <HeaderSection />
       <TestimonialsSection />
       <GallerySection />
       <PolicySection />
       <WorkSection />
-      
+      <Footer />
     </div>
   );
 }
